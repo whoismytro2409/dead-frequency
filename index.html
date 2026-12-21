@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<title>DEAD FREQUENCY 1.1</title>
+<title>DEAD FREQUENCY 1.2</title>
 <meta name="theme-color" content="#111914">
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101612;color:#e1e6dc;font-family:Arial,sans-serif}
@@ -69,7 +69,64 @@ p{font-size:14px;line-height:1.55;color:#c5d1c5}
 .panel{background:#141f19;border:1px solid #536958;width:100%;max-width:480px;padding:20px}
 .story{font:14px/1.7 monospace;color:#c9d9c6;border-left:2px solid #809b77;padding-left:13px;white-space:pre-line;margin:16px 0}
 #err{display:none;background:#53241f;color:#ffddcd;padding:12px;font:12px monospace;position:absolute;bottom:0;left:0;right:0;z-index:40;white-space:pre-wrap}
+
+/* TOUCH DECK: iOS browser chrome, notch and home indicator. A separate
+   control deck never covers enemies or the arena on a phone. */
+html {min-height:100%}
+#controls {position:relative}
+#actions {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
+#controls {grid-template-columns:minmax(0,1fr)}
+#hud button {min-width:44px;min-height:44px}
+#actions button:focus-visible,#hud button:focus-visible {outline:2px solid #e8c178;outline-offset:1px}
+.pad {width:var(--pad-size,94px);height:var(--pad-size,94px);display:block;position:relative;flex-shrink:0;border:2px solid #9eae96a0;background:radial-gradient(circle,#53785f33 34%,#1c302749 35%,#182720 83%);-webkit-tap-highlight-color:transparent}
+.pad:before,.pad:after {content:"";position:absolute;inset:calc(50% - .5px) 16%;height:1px;background:#c1d7b231;pointer-events:none}
+.pad:after {transform:rotate(90deg)}
+.pad i {z-index:1;width:36%;height:36%;left:32%;top:32%;border-width:2px;box-shadow:0 2px 6px #0006;will-change:transform}
+.pad span {bottom:6px;font-size:10px;font-weight:700;z-index:2}
+.pad[data-active] {border-color:#b7d29b;background-color:#334c37}
+#right[data-active] {border-color:#ff9e84;background-color:#4b2724}
+#pads {display:none!important}
+@media (any-pointer:coarse) {
+  body {overflow:hidden;overscroll-behavior:none}
+  #app {display:flex;flex-direction:column;width:100%;max-width:850px;height:100vh;height:100dvh;height:var(--touch-vh,100dvh);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #screen {flex:1 1 0;min-height:0;height:auto}
+  #menu {justify-content:safe center;padding:clamp(13px,5vw,24px);touch-action:pan-y}
+  #dialog {touch-action:pan-y;padding:12px}
+  #dialog .panel {padding:clamp(13px,4vw,20px)}
+  #screen {touch-action:auto}
+  #arena,.pad,#controls {touch-action:none}
+  #footer {display:none}
+  #controls {--pad-size:clamp(67px,23vw,100px);flex:0 0 auto;grid-template-columns:minmax(0,1fr);padding:6px max(3px,calc((100% - 470px) / 2)) 5px;background:#101a15;border-top:1px solid #3e5545}
+  #pads {display:flex!important;left:max(4px,calc((100% - 470px) / 2));right:max(4px,calc((100% - 470px) / 2));top:0;bottom:0;align-items:center}
+  #actions {width:auto;margin:0 calc(var(--pad-size) + 7px);gap:3px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #actions button {display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1px;font-size:clamp(8px,2.55vw,11px);line-height:1.04;min-height:44px;overflow:hidden}
+  #actions button b {font-size:16px;line-height:1;margin-bottom:2px}
+  #actions button:last-child {grid-column:1/-1;flex-direction:row;gap:4px}
+  #actions button:last-child b {margin:0}
+  #hud {top:5px;left:6px;right:6px}
+  #hud .box {padding:4px 6px}
+  #hp,#ammo {font-size:15px}
+  #room {top:69px}
+  #boss {top:89px}
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:500px) {
+  #app {max-width:none}
+  #controls {--pad-size:68px;padding-top:3px;padding-bottom:3px}
+  #actions {grid-template-columns:repeat(5,minmax(0,1fr));min-height:68px;align-items:center}
+  #actions button:last-child {grid-column:auto;flex-direction:column;gap:0}
+  #actions button:last-child b {margin-bottom:2px}
+}
+#dfCaption{display:none;position:absolute;z-index:16;bottom:clamp(90px,20%,152px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;text-align:center;pointer-events:none}
+#dfCaption:not(:empty){display:block}
+.df-caption{padding:7px 10px;border:1px solid #a7cbbf66;border-radius:5px;background:#0b1512e8;color:#f0f4e9;font:600 12px/1.35 Arial,sans-serif}
+.df-caption-dialog{margin-top:12px;font-size:12px}.df-caption-dialog:empty{display:none}
+.df-options{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.df-options button{flex:1 1 88px;min-height:44px;padding:8px 5px}
+#controls button[data-cooling="1"]{opacity:.68}
+#ammo[data-low="1"]{color:#ffc299}.df-cool-label{display:block;font:10px monospace;min-height:10px}
 </style>
+<link rel="stylesheet" href="df-visuals.css?v=1.2">
+<script defer src="df-voice.js?v=1.2"></script>
 </head>
 <body>
 <div id="app">
@@ -77,16 +134,12 @@ p{font-size:14px;line-height:1.55;color:#c5d1c5}
 <div id="arena"></div>
 <div id="hud">
 <div class="box"><div id="hp">100 HP</div><div id="armor">50 AP</div><div id="stability">STB 100%</div></div>
-<button onclick="pauseGame()">Ⅱ</button>
+<button onclick="pauseGame()" aria-label="Пауза">Ⅱ</button>
 <div class="box" style="text-align:right"><div id="weapon">WARD 57</div><div id="ammo">30 / 180</div><div id="scrap">0 SCRAP</div></div>
 </div>
 <div id="room"></div>
 <div id="boss"><div id="bossFill"></div></div>
 <div id="msg"></div>
-<div id="pads">
-<div class="pad" id="left"><i></i><span>РУХ</span></div>
-<div class="pad" id="right"><i></i><span>СТРІЛЬБА</span></div>
-</div>
 <div id="menu">
 <div class="tag">VANTA-6 / 17.11.1999</div>
 <h1>DEAD<br><span>FREQUENCY</span></h1>
@@ -97,22 +150,29 @@ p{font-size:14px;line-height:1.55;color:#c5d1c5}
 <button onclick="chooseHero()">ПЕРСОНАЖІ</button>
 <button onclick="shelter()">ПРИТУЛОК</button>
 <button onclick="instructions()">ЯК ГРАТИ</button>
-<button onclick="toggleSound()" id="soundBtn">ЗВУК · ВИМК.</button>
+<button onclick="audioSettings()">ЗВУК І ГОЛОСИ</button>
 </div>
 <div class="small" id="menuInfo">ADAM CROSS · ЦИКЛ 001</div>
 </div>
 <div id="status">Ініціалізація гри…</div>
-<div class="small" style="margin-top:14px">VERSION 1.1 / COMPATIBILITY BUILD</div>
+<div class="small" style="margin-top:14px">VERSION 1.2 / VANTA-6</div>
 </div>
+<div class="df-caption" id="dfCaption" role="status" aria-live="polite"></div>
 <div id="dialog"></div>
 <div id="err"></div>
 </div>
 <div id="controls">
+<div id="pads">
+<div class="pad" id="left" aria-label="Джойстик руху"><i></i><span>РУХ</span></div>
+<div class="pad" id="right" aria-label="Джойстик прицілювання і стрільби"><i></i><span>ВОГОНЬ</span></div>
+</div>
+<div id="actions">
 <button onclick="roll()"><b>↝</b>Перекат</button>
-<button onclick="reload()"><b>↻</b>Зарядити</button>
+<button onclick="reload()" id="dfReload"><b>↻</b><span id="dfReloadText">Зарядити</span></button>
 <button onclick="swap()"><b>⇄</b>Зброя</button>
 <button onclick="frequency()"><b>◉</b>Частота</button>
-<button onclick="ability()"><b>✦</b>Здібність</button>
+<button onclick="ability()" id="dfSkill"><b>✦</b><span id="dfSkillText">Здібність</span></button>
+</div>
 </div>
 <div id="footer">WASD — рух · Миша — стрільба · Space — перекат · R — перезарядка · Q — зброя · E — частота · F — здібність</div>
 </div>
@@ -128,6 +188,7 @@ var $=function(id){return document.getElementById(id)};
 var arena=$('arena'),dialog=$('dialog'),mode='menu',hero=0,game=null;
 var keys={},moveStick={x:0,y:0},aimStick={x:0,y:0},mouse={x:0,y:0,down:false,active:false};
 var W=350,H=500,lastTime=0,noticeUntil=0,sound=false,ac=null;
+var padResetters=[],mousePointer=null;
 var memory=0,cycles=0,level=0;
 try{
 var saved={};
@@ -186,24 +247,47 @@ v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);
 o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+duration);
 }catch(e){}
 }
-function toggleSound(){sound=!sound;$('soundBtn').textContent='ЗВУК · '+(sound?'УВІМК.':'ВИМК.');beep(460,.15)}
+var voiceOn=true,captionsOn=true,captionEnd=0;
+try{var opts=JSON.parse(localStorage.getItem('dead_frequency_audio')||'{}')||{};sound=opts.sound!==false;voiceOn=opts.voice!==false;captionsOn=opts.captions!==false}catch(e){sound=true}
+function saveAudio(){try{localStorage.setItem('dead_frequency_audio',JSON.stringify({sound:sound,voice:voiceOn,captions:captionsOn}))}catch(e){}}
+function voicePlayer(){return window.DF_VOICE}
+function clearCaption(){captionEnd=0;var c=$('dfCaption'),d=$('dfDialogCaption');if(c)c.textContent='';if(d)d.textContent=''}
+function primeVoice(){var v=voicePlayer();if(v&&voiceOn){v.setEnabled?.(true);v.unlock?.(ac)}}
+function say(key){var v=voicePlayer();if(!v)return;var message=v.caption?.(key)||'';
+ if(voiceOn)v.play?.(key);
+ if(!captionsOn||!message)return;
+ clearCaption();var target=mode==='dialog'?$('dfDialogCaption'):$('dfCaption');
+ if(target){target.textContent=message;captionEnd=performance.now()+4200}
+}
+function updateAudioUI(){
+ var v=voicePlayer();if(v)v.setEnabled?.(voiceOn);
+ var labels={sound:'ЕФЕКТИ',voice:'ГОЛОСИ',captions:'СУБТИТРИ'}, values={sound:sound,voice:voiceOn,captions:captionsOn};
+ document.querySelectorAll('[data-df-setting]').forEach(function(n){var k=n.dataset.dfSetting;n.textContent=labels[k]+' · '+(values[k]?'ТАК':'НІ');n.setAttribute('aria-pressed',String(values[k]))});
+}
+function audioButtons(){return '<div class="df-options"><button onclick="toggleSound()" data-df-setting="sound">Ефекти</button><button onclick="toggleVoice()" data-df-setting="voice">Голоси</button><button onclick="toggleCaptions()" data-df-setting="captions">Субтитри</button></div>'}
+function audioSettings(){popup('Звук і голоси','<p>Голоси, ефекти й субтитри можна вмикати окремо.</p>'+audioButtons()+'<div class="buttons">'+button('НАЗАД','mainMenu()',true)+'</div>');updateAudioUI()}
+function toggleSound(){sound=!sound;saveAudio();updateAudioUI();if(sound)beep(460,.12)}
+function toggleVoice(){voiceOn=!voiceOn;saveAudio();updateAudioUI();if(voiceOn)primeVoice()}
+function toggleCaptions(){captionsOn=!captionsOn;saveAudio();updateAudioUI();if(!captionsOn)clearCaption()}
+window.addEventListener('pointerdown',primeVoice,{passive:true});window.addEventListener('keydown',primeVoice);
+document.addEventListener('DOMContentLoaded',updateAudioUI,{once:true});
 function showMessage(t){$('msg').textContent=t;noticeUntil=performance.now()+1500}
 function button(label,action,primary){
 return '<button '+(primary?'class="primary"':'')+' onclick="'+action+'">'+label+'</button>'
 }
 function resetInput(){
-keys={};mouse.down=false;moveStick={x:0,y:0};aimStick={x:0,y:0};
-document.querySelectorAll('.pad i').forEach(function(n){n.style.transform='translate(0,0)'})
+keys={};clearMouse();moveStick={x:0,y:0};aimStick={x:0,y:0};
+padResetters.forEach(function(stop){stop()})
 }
 function popup(title,content){
 mode='dialog';resetInput();
 $('menu').style.display='none';$('hud').style.display='none';$('pads').style.display='none';$('controls').style.display='none';$('msg').textContent='';
 dialog.style.display='flex';
-dialog.innerHTML='<div class="panel"><div class="tag">VANTA-6 / 03:17</div><h2 style="margin-top:10px">'+title+'</h2>'+content+'</div>';
+dialog.innerHTML='<div class="panel"><div class="tag">VANTA-6 / 03:17</div><h2 style="margin-top:10px">'+title+'</h2>'+content+'<div class="df-caption df-caption-dialog" id="dfDialogCaption" role="status" aria-live="polite"></div></div>';
 dialog.scrollTop=0;
 }
 function mainMenu(){
-mode='menu';resetInput();game=null;dialog.style.display='none';$('menu').style.display='flex';
+mode='menu';resetInput();clearCaption();voicePlayer()?.stop?.();arena.style.filter='none';game=null;dialog.style.display='none';$('menu').style.display='flex';
 $('hud').style.display='none';$('pads').style.display='none';$('controls').style.display='none';$('boss').style.display='none';$('room').textContent='';$('msg').textContent='';arena.innerHTML='';
 $('menuInfo').textContent=heroes[hero][0].toUpperCase()+' · ЦИКЛ '+(cycles+1)+' · '+memory+' MEMORY';
 }
@@ -222,19 +306,19 @@ if(memory<cost){$('buyinfo').textContent='Недостатньо MEMORY. Зав�
 memory-=cost;level++;save();shelter()
 }
 function instructions(){
-popup('Керування','<p><b>На смартфоні</b><br>Лівий джойстик переміщує персонажа. Відхиляй правий джойстик у напрямку ворогів для безперервної стрільби.</p><p><b>На ПК</b><br>WASD — рух. Затисни ліву кнопку миші для стрільби. Space — перекат.</p><p>Після зачистки кімнати обери покращення. На кожному поверсі є бос. Відновлюй здоров’я зеленими аптечками.</p><p>Частота 103.7 підвищує шкоду. Частота 0.0 подвоює її, але швидко виснажує стабільність.</p>'+button('ЗРОЗУМІЛО','mainMenu()',true))
+popup('Керування','<p><b>На смартфоні</b><br>Лівим джойстиком рухайся, правим цілись і стріляй. Обидва працюють одночасно. Відпусти правий, щоб припинити стрільбу. Перекат, перезаряджання й здібність доступні між джойстиками.</p><p><b>На ПК</b><br>WASD — рух. Затисни ліву кнопку миші для стрільби. Space — перекат.</p><p>Після зачистки кімнати обери покращення. На кожному поверсі є бос. Відновлюй здоров’я зеленими аптечками.</p><p>Частота 103.7 підвищує шкоду. Частота 0.0 подвоює її, але швидко виснажує стабільність.</p>'+button('ЗРОЗУМІЛО','mainMenu()',true))
 }
 function newGun(i){
 var w=weapons[i];return {name:w[0],damage:w[1],cap:w[2],delay:w[3],count:w[4],ammo:w[2],reserve:w[2]*8,id:i}
 }
 function startGame(){
-cycles++;save();var h=heroes[hero];
+primeVoice();cycles++;save();var h=heroes[hero];
 game={hp:h[1]+level*10,max:h[1]+level*10,armor:h[2],speed:h[3],power:1+level*.05,sec:0,boss:false,kills:0,scrap:0,rate:1,vamp:0,extra:0,sectorWins:0,gun:[newGun(h[4]),newGun(10)],slot:0,fire:0,reloading:0,inv:0,rollCd:0,rollTime:0,skillCd:0,buff:0,frequency:0,stability:100,angle:-Math.PI/2,time:0,finished:false};
 story()
 }
 function story(){
 var s=sectors[game.sec];
-popup(s[1],'<div class="small">СЕКТОР '+(game.sec+1)+' / 8 · '+s[0]+'</div><div class="story">'+s[2]+(cycles>1&&game.sec===0?'\n\nТи пам’ятаєш попередні цикли.':'')+'</div><div class="buttons">'+button('УВІЙТИ В СЕКТОР →','enterRoom()',true)+'</div>')
+popup(s[1],'<div class="small">СЕКТОР '+(game.sec+1)+' / 8 · '+s[0]+'</div><div class="story">'+s[2]+(cycles>1&&game.sec===0?'\n\nТи пам’ятаєш попередні цикли.':'')+'</div><div class="buttons">'+button('УВІЙТИ В СЕКТОР →','enterRoom()',true)+'</div>');say('story'+game.sec)
 }
 function addElement(cls,w,h){
 var el=document.createElement('div');el.className=cls;
@@ -246,37 +330,38 @@ o.el.style.transform='translate('+(o.x-o.r)+'px,'+(o.y-o.r)+'px) rotate('+(a||0)
 }
 function enterRoom(){
 var g=game;
-arena.innerHTML='<div id="sectorSign">0'+(g.sec+1)+'</div>';
+arena.dataset.sector=String(g.sec);arena.innerHTML='<div id="sectorSign">0'+(g.sec+1)+'</div>';
 W=arena.clientWidth;H=arena.clientHeight;
-g.enemies=[];g.bullets=[];g.drops=[];g.walls=[];g.reloading=0;g.inv=1.6;g.fire=0;
-g.player={x:W*.5,y:H*.62,r:13,el:addElement('entity player',26,26)};
+g.warnLow=false;g.enemies=[];g.bullets=[];g.drops=[];g.walls=[];g.reloading=0;g.inv=1.6;g.fire=0;
+g.player={x:W*.5,y:H*.62,r:13,el:addElement('entity player',26,26)};g.player.el.dataset.hero=String(hero);
 var bw=Math.min(65,W*.15);
 var positions=g.boss?[[.08,.47],[.78,.47]]:[[.13,.34],[.7,.34],[.13,.67],[.7,.67]];
 positions.forEach(function(z){
-var b={x:W*z[0],y:H*z[1],w:bw,h:25},el=addElement('crate',b.w,b.h);
+var b={x:W*z[0],y:H*z[1],w:bw,h:25},el=addElement('crate',b.w,b.h);b.el=el;
 el.style.left=b.x+'px';el.style.top=b.y+'px';g.walls.push(b)
 });
 var count=g.boss?1:4+g.sec;
 for(var i=0;i<count;i++)spawnEnemy(g.boss,i);
-place(g.player,g.angle);resumeGame();beep(130,.3)
+place(g.player,g.angle);resumeGame();beep(130,.3);if(g.boss)say('boss');
 }
 function spawnEnemy(boss,i){
 var g=game,type=boss?4:Math.floor(random(0,Math.min(4,2+g.sec))),r=boss?25:type===2?17:11;
 var x=30+(i%4)*(W-60)/3,y=108+Math.floor(i/4)*42;
-if(boss){x=W/2;y=H*.3}
+if(boss){x=W/2;y=H*.3}y=clamp(y,Math.min(90+r,H-r-5),H-r-5);
 var hp=boss?380+g.sec*180:[55,45,150,85][type]+g.sec*7;
 var cls=['','hunter','tank','robot','boss'][type];
 var e={x:x,y:y,r:r,hp:hp,max:hp,type:type,boss:boss,speed:boss?35+g.sec*2:[40,68,29,38][type],timer:random(.8,2.3),el:addElement('entity enemy '+cls,r*2,r*2)};
-if(collides(e.x,e.y,e.r)){e.x=W/2;e.y=110+i*5}
+if(collides(e.x,e.y,e.r)){e.x=W/2;e.y=clamp(110+i*5,Math.min(78+r,H-r-5),H-r-5)}
 g.enemies.push(e);place(e,0)
 }
 function resumeGame(){
-mode='play';dialog.style.display='none';$('menu').style.display='none';$('hud').style.display='flex';$('pads').style.display='flex';$('controls').style.display='grid';lastTime=performance.now();updateHUD();
+mode='play';dialog.style.display='none';$('menu').style.display='none';$('hud').style.display='flex';$('pads').style.display='flex';$('controls').style.display='grid';lastTime=performance.now();fitArena();updateHUD();
 }
 function pauseGame(){
 if(mode!=='play')return;
-popup('ПАУЗА','<p>Сектор '+(game.sec+1)+' / 8<br>Усунено ворогів — '+game.kills+'<br>SCRAP — '+game.scrap+'</p><div class="buttons">'+button('ПРОДОВЖИТИ','resumeGame()',true)+button('ЗАВЕРШИТИ ЦИКЛ','finish(false)')+'</div>')
+popup('ПАУЗА','<p>Сектор '+(game.sec+1)+' / 8<br>Усунено ворогів — '+game.kills+'<br>SCRAP — '+game.scrap+'</p><div class="buttons">'+button('ПРОДОВЖИТИ','resumeGame()',true)+button('ЗАВЕРШИТИ ЦИКЛ','confirmLeave()')+'</div>'+audioButtons());updateAudioUI()
 }
+function confirmLeave(){popup('Завершити цикл?','<p>Ти повернешся в меню після підсумку заїзду.</p><div class="buttons">'+button('НАЗАД ДО ГРИ','resumeGame()',true)+button('ТАК, ЗАВЕРШИТИ','finish(false,undefined,true)')+'</div>')}
 function collides(x,y,r){
 return game.walls.some(function(b){return Math.hypot(x-clamp(x,b.x,b.x+b.w),y-clamp(y,b.y,b.y+b.h))<r})
 }
@@ -359,6 +444,7 @@ function damage(n){
 var g=game;if(g.inv>0)return;
 var a=Math.min(g.armor,n*.65);g.armor-=a;g.hp-=n-a;g.inv=.65;
 g.player.el.style.background='#d37a68';beep(70,.18);
+if(g.hp>0&&g.hp<g.max*.27&&!g.warnLow){g.warnLow=true;say('low')}
 if(g.hp<=0)finish(false)
 }
 function updateHUD(){
@@ -367,6 +453,12 @@ $('hp').textContent=Math.max(0,Math.ceil(g.hp))+' HP';
 $('armor').textContent=Math.ceil(g.armor)+' AP';
 $('stability').textContent=Math.floor(g.stability)+'% · '+['88.3','103.7','0.0'][g.frequency];
 $('weapon').textContent=w.name;
+var reloadText=g.reloading>0?(Math.ceil(g.reloading*10)/10).toFixed(1)+' с':'Зарядити';
+var skillText=g.skillCd>0?Math.ceil(g.skillCd)+' с':'Здібність';
+if($('dfReloadText').textContent!==reloadText){$('dfReloadText').textContent=reloadText;$('dfReload').dataset.cooling=g.reloading>0?'1':'0';$('dfReload').setAttribute('aria-label',g.reloading>0?'Перезаряджання: '+reloadText:'Перезарядити')}
+if($('dfSkillText').textContent!==skillText){$('dfSkillText').textContent=skillText;$('dfSkill').dataset.cooling=g.skillCd>0?'1':'0';$('dfSkill').setAttribute('aria-label',g.skillCd>0?'Здібність відновлюється: '+skillText:'Здібність готова')}
+
+$('ammo').dataset.low=String(Number(w.ammo<=Math.max(2,Math.floor(w.cap*.14))));
 $('ammo').textContent=g.reloading>0?'↻ '+g.reloading.toFixed(1):w.ammo+' / '+w.reserve;
 $('scrap').textContent=g.scrap+' SCRAP';
 $('room').textContent=g.boss?sectors[g.sec][3]:'СЕКТОР '+(g.sec+1)+' · '+sectors[g.sec][0]+' · '+g.enemies.length;
@@ -388,7 +480,7 @@ if(g.stability<=0){g.stability=0;g.frequency=0;arena.style.filter='';showMessage
 var v=getMovement(),speed=g.speed;
 if(g.rollTime>0){v=g.rollDir;speed=410}
 moveEntity(p,v.x*dt*speed,v.y*dt*speed);
-if(Math.hypot(aimStick.x,aimStick.y)>.15){
+if(Math.hypot(aimStick.x,aimStick.y)>.07){
 g.angle=Math.atan2(aimStick.y,aimStick.x);shoot()
 }else if(mouse.active){
 g.angle=Math.atan2(mouse.y-p.y,mouse.x-p.x);if(mouse.down)shoot()
@@ -450,11 +542,11 @@ var h='<p>Кімнату зачищено. Обери нагороду пере�
 g.offers.forEach(function(i){h+=button(options[i],'takeUpgrade('+i+')')});
 g.offerGun=Math.floor(random(0,weapons.length));
 h+=button('Зброя · '+weapons[g.offerGun][0],'takeUpgrade(6)')+'</div><p class="small">Наступний противник — '+sectors[g.sec][3]+'</p>';
-popup('Покращення',h)
+popup('Покращення',h);say('clear')
 }else{
 g.sectorWins++;
 if(g.sec===7){
-popup('Останній вибір','<div class="story">Передавач мовчить.\n\n1 846 свідомостей чекають твого рішення.\n\nНа годиннику 03:17:59.</div><div class="buttons">'+button('ВИМКНУТИ СИГНАЛ','finish(true,0)')+button('ЗАЛИШИТИСЯ ЗАМІСТЬ НИХ','finish(true,1)')+button('ПЕРЕДАТИ ПРАВДУ НАЗОВНІ','finish(true,2)')+'</div>');
+say('clear');popup('Останній вибір','<div class="story">Передавач мовчить.\n\n1 846 свідомостей чекають твого рішення.\n\nНа годиннику 03:17:59.</div><div class="buttons">'+button('ВИМКНУТИ СИГНАЛ','finish(true,0)')+button('ЗАЛИШИТИСЯ ЗАМІСТЬ НИХ','finish(true,1)')+button('ПЕРЕДАТИ ПРАВДУ НАЗОВНІ','finish(true,2)')+'</div>');
 return
 }
 popup('Боса переможено','<p>'+sectors[g.sec][3]+' знищено.<br>Отримано фрагмент пам’яті.</p><p id="resources">'+g.scrap+' SCRAP</p><div class="buttons">'+button('АПТЕЧКА +50 HP · 35','buy(0)')+button('БРОНЯ +45 AP · 40','buy(1)')+button('ВИПАДКОВА ЗБРОЯ · 55','buy(2)')+button('НАСТУПНИЙ СЕКТОР →','nextSector()',true)+'</div>')
@@ -481,7 +573,7 @@ if(i===2)g.gun[g.slot]=newGun(Math.floor(random(0,weapons.length)));
 $('resources').textContent=g.scrap+' SCRAP · '+Math.ceil(g.hp)+' HP · '+Math.ceil(g.armor)+' AP · '+g.gun[g.slot].name
 }
 function nextSector(){game.sec++;game.boss=false;story()}
-function finish(win,i){
+function finish(win,i,left){
 var g=game;if(!g||g.finished)return;g.finished=true;
 var endings=[
 ['SILENCE','Ти вимикаєш передавач.\n\nСекундна стрілка нарешті рухається вперед.\n\n03:18.\n\nУперше за багато років у VANTA-6 настає тиша.'],
@@ -489,27 +581,131 @@ var endings=[
 ['LAST TRANSMISSION','Усі документи передано на поверхню. Світ дізнається правду.\n\nЧерез дев’ять днів ти отримуєш повідомлення з частоти 0.0 MHz.\n\n«Ми знайшли тебе».']
 ];
 var reward=Math.floor(g.kills/2)+g.sectorWins*10+(win?50:0);memory+=reward;save();
-popup(win?endings[i][0]:'ТИ ЗНОВУ ПОМЕР','<div class="story">'+(win?endings[i][1]:'Темрява. Радіоприймач знову оживає.\n\n«Тепер ти пам’ятатимеш трохи більше».\n\n03:17.')+'</div><p>Сектор '+(g.sec+1)+' / 8<br>Усунено противників — '+g.kills+'<br>Тривалість — '+Math.floor(g.time)+' с<br>Отримано '+reward+' MEMORY</p><div class="buttons">'+button('ПРОКИНУТИСЯ ЗНОВУ','startGame()',true)+button('ПРИТУЛОК','shelter()')+button('ГОЛОВНЕ МЕНЮ','mainMenu()')+'</div>')
+popup(win?endings[i][0]:left?'ЦИКЛ ЗАВЕРШЕНО':'ТИ ЗНОВУ ПОМЕР','<div class="story">'+(win?endings[i][1]:left?'Ти припинив цей цикл. Зароблена пам’ять лишається з тобою.':'Темрява. Радіоприймач знову оживає.\n\n«Тепер ти пам’ятатимеш трохи більше».\n\n03:17.')+'</div><p>Сектор '+(g.sec+1)+' / 8<br>Усунено противників — '+g.kills+'<br>Тривалість — '+Math.floor(g.time)+' с<br>Отримано '+reward+' MEMORY</p><div class="buttons">'+button('ПРОКИНУТИСЯ ЗНОВУ','startGame()',true)+button('ПРИТУЛОК','shelter()')+button('ГОЛОВНЕ МЕНЮ','mainMenu()')+'</div>');if(!left)say(win?'win'+i:'loss')
 }
+function fitArena(){
+  if(!game||!game.player)return;
+  var w=arena.clientWidth,h=arena.clientHeight;
+  if(w<120||h<125||w===W&&h===H)return;
+  var sx=w/W,sy=h/H;W=w;H=h;
+  game.walls.forEach(function(o){
+    o.w=Math.min(65,W*.15);o.x=clamp(o.x*sx,0,w-o.w);o.y=clamp(o.y*sy,0,h-o.h);
+    if(o.el){o.el.style.left=o.x+'px';o.el.style.top=o.y+'px';o.el.style.width=o.w+'px'}
+  });
+  var list=[game.player].concat(game.enemies||[],game.bullets||[]);
+  list.forEach(function(o){
+    var r=o.r||0;
+    o.x=clamp(o.x*sx,r+2,w-r-2);
+    o.y=clamp(o.y*sy,Math.min(78+r,h-r-5),h-r-5);
+    if(o===game.player&&collides(o.x,o.y,r)){
+      var ox=o.x,oy=o.y;
+      for(var d=8;d<=128&&collides(o.x,o.y,r);d+=8){
+        for(var i=0;i<8;i++){
+          var ang=i*Math.PI/4;
+          var x=clamp(ox+Math.cos(ang)*d,r+2,w-r-2),y=clamp(oy+Math.sin(ang)*d,Math.min(78+r,h-r-5),h-r-5);
+          if(!collides(x,y,r)){o.x=x;o.y=y;break}
+        }
+      }
+    }
+    if(o.el) place(o,o===game.player?game.angle:o.a||0)
+  });
+  (game.drops||[]).forEach(function(o){
+    o.x=clamp(o.x*sx,11,w-11);o.y=clamp(o.y*sy,11,h-11);
+    if(o.el)place(o,0)
+  });
+}
+var viewportFrame=0;
+function applyViewport(){
+  viewportFrame=0;
+  var v=window.visualViewport;
+  var h=v&&Math.abs(v.scale-1)<.02?v.height:window.innerHeight;
+  if(h>140)$('app').style.setProperty('--touch-vh',Math.round(h)+'px');
+  fitArena();
+}
+function queueViewport(){
+  if(!viewportFrame)viewportFrame=requestAnimationFrame(applyViewport)
+}
+window.addEventListener('resize',queueViewport,{passive:true});
+window.addEventListener('orientationchange',function(){resetInput();queueViewport()},{passive:true});
+window.addEventListener('pageshow',queueViewport);
+if(window.visualViewport){visualViewport.addEventListener('resize',queueViewport,{passive:true})}
+if(window.ResizeObserver)new ResizeObserver(queueViewport).observe(arena);
+applyViewport();
+
 function bindPad(id,isAim){
-var el=$(id),knob=el.querySelector('i'),active=null;
-function set(e){
-var r=el.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
-var n=Math.max(30,Math.hypot(dx,dy)),v={x:dx/n,y:dy/n};
-if(isAim){aimStick=v;mouse.active=false}else moveStick=v;
-knob.style.transform='translate('+v.x*28+'px,'+v.y*28+'px)'
-}
-el.addEventListener('pointerdown',function(e){e.preventDefault();active=e.pointerId;try{el.setPointerCapture(active)}catch(err){}set(e)});
-el.addEventListener('pointermove',function(e){if(e.pointerId===active)set(e)});
-function up(e){if(e.pointerId!==active)return;active=null;if(isAim)aimStick={x:0,y:0};else moveStick={x:0,y:0};knob.style.transform='translate(0,0)'}
-el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up)
+  var el=$(id),knob=el.querySelector('i'),active=null,centerX=0,centerY=0,max=0,dead=0;
+  function set(e){
+    if(e.pointerId!==active)return;
+    if(mode!=='play'){stop();return}
+    var dx=e.clientX-centerX,dy=e.clientY-centerY,dist=Math.hypot(dx,dy);
+    var power=dist>dead?Math.min(1,(dist-dead)/(max-dead)):0, inv=dist?1/dist:0;
+    var v={x:dx*inv*power,y:dy*inv*power};
+    if(isAim){aimStick=v;clearMouse()}else moveStick=v;
+    knob.style.transform='translate('+(v.x*max*.84)+'px,'+(v.y*max*.84)+'px)'
+  }
+  function stop(e){
+    if(e&&active!==e.pointerId)return;
+    var id=active;active=null;
+    if(id!==null){try{if(el.hasPointerCapture(id))el.releasePointerCapture(id)}catch(err){}}
+    if(isAim)aimStick={x:0,y:0};else moveStick={x:0,y:0};
+    el.removeAttribute('data-active');knob.style.transform='translate(0,0)';
+  }
+  el.addEventListener('pointerdown',function(e){
+    if(mode!=='play'||active!==null||e.pointerType==='mouse')return;
+    e.preventDefault();
+    active=e.pointerId;
+    var r=el.getBoundingClientRect();centerX=r.left+r.width/2;centerY=r.top+r.height/2;
+    max=Math.max(20,Math.min(r.width,r.height)*.35);dead=Math.max(6,max*.23);
+    el.setAttribute('data-active','');
+    try{el.setPointerCapture(active)}catch(err){}
+    set(e);
+  },{passive:false});
+  window.addEventListener('pointermove',set,{passive:true});
+  window.addEventListener('pointerup',stop);
+  window.addEventListener('pointercancel',stop);
+  el.addEventListener('lostpointercapture',stop);
+  padResetters.push(stop);
 }
 bindPad('left',false);bindPad('right',true);
-function setMouse(e){var r=arena.getBoundingClientRect();mouse.x=e.clientX-r.left-9;mouse.y=e.clientY-r.top-9;mouse.active=true}
-arena.addEventListener('pointerdown',function(e){if(mode!=='play')return;setMouse(e);mouse.down=true;try{arena.setPointerCapture(e.pointerId)}catch(err){}});
-arena.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||mouse.down)setMouse(e)});
-arena.addEventListener('pointerup',function(){mouse.down=false});
-arena.addEventListener('pointercancel',function(){mouse.down=false});
+function clearMouse(e){
+  if(e&&mousePointer!==e.pointerId)return;
+  var id=mousePointer;mousePointer=null;mouse.down=false;mouse.active=false;
+  if(id!==null){try{if(arena.hasPointerCapture(id))arena.releasePointerCapture(id)}catch(err){}}
+}
+function setMouse(e){
+  var r=arena.getBoundingClientRect();
+  mouse.x=e.clientX-r.left-arena.clientLeft;
+  mouse.y=e.clientY-r.top-arena.clientTop;mouse.active=true
+}
+arena.addEventListener('pointerdown',function(e){
+  if(mode!=='play'||e.pointerType!=='mouse'||e.button!==0||mousePointer!==null)return;
+  setMouse(e);mouse.down=true;mousePointer=e.pointerId;
+  try{arena.setPointerCapture(mousePointer)}catch(err){}
+});
+arena.addEventListener('pointermove',function(e){if(mode==='play'&&e.pointerType==='mouse')setMouse(e)});
+window.addEventListener('pointerup',function(e){
+  if(e.pointerType!=='mouse'||mousePointer!==e.pointerId)return;
+  var id=mousePointer;mousePointer=null;mouse.down=false;
+  try{if(arena.hasPointerCapture(id))arena.releasePointerCapture(id)}catch(err){}
+});
+window.addEventListener('pointercancel',clearMouse);
+arena.addEventListener('lostpointercapture',clearMouse);
+arena.addEventListener('pointerleave',function(){if(!mouse.down)mouse.active=false});
+
+function touchButton(el){
+  var touchAt=-Infinity;
+  el.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='touch'||mode!=='play')return;
+    e.preventDefault();touchAt=performance.now();
+    var action=el.onclick;if(typeof action==='function')action.call(el,e);
+  },{passive:false});
+  el.addEventListener('click',function(e){
+    if(e.detail!==0&&(e.pointerType==='touch'||!e.pointerType&&performance.now()-touchAt<650)){
+      e.preventDefault();e.stopImmediatePropagation();
+    }
+  },true);
+}
+document.querySelectorAll('#actions button,#hud button').forEach(touchButton);
 window.addEventListener('keydown',function(e){
 if(e.code==='Escape'&&mode==='play'){pauseGame();return}
 if(mode!=='play')return;
@@ -522,10 +718,12 @@ if(e.code==='KeyQ')swap();
 if(e.code==='KeyF')ability()
 });
 window.addEventListener('keyup',function(e){keys[e.code]=false});
-window.addEventListener('blur',function(){if(mode==='play')pauseGame()});
+window.addEventListener('blur',function(){if(mode==='play')pauseGame();else resetInput()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(mode==='play')pauseGame();else resetInput()}else queueViewport()});
 function loop(t){
 var dt=Math.min(.04,Math.max(0,(t-(lastTime||t))/1000));lastTime=t;
 if(mode==='play')update(dt);
+if(captionEnd&&t>captionEnd)clearCaption();
 if(noticeUntil&&t>noticeUntil){$('msg').textContent='';noticeUntil=0}
 requestAnimationFrame(loop)
 }

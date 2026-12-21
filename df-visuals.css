@@ -1,0 +1,117 @@
+
+/* DEAD FREQUENCY / design: VANTA-6 industrial signal horror.
+   Drawing/style overrides only; no control positions, world geometry, box sizing,
+   or game behavior changed. Embedded original SVGs; no external requests. */
+:root {
+  color-scheme:dark;
+  --df-paper:#e6eee8; --df-muted:#afbbb1; --df-panel:#111c1c;
+  --df-aqua:#93e8d6; --df-amber:#ffcf84; --df-rust:#fe987c;
+}
+body{background:#0b1114;color:var(--df-paper)}
+#app{background:#0e161a;box-shadow:0 0 50px #0008}
+#menu{
+  background:
+    linear-gradient(90deg,#091317f5 6%,#101b22e0 52%,#17243481 100%),
+    radial-gradient(ellipse at 84% 36%,#80574f 0,transparent 43%),
+    repeating-linear-gradient(118deg,#21323b 0 2px,#192931 2px 57px,#273d44 57px 59px,#17262f 59px 108px);
+}
+#menu:before{
+  border-radius:50%;
+  border:1px solid #eaa88785;
+  background:
+    repeating-radial-gradient(circle,#ff936b33 0 2px,transparent 3px 12px),
+    conic-gradient(from 35deg,#ff946d99,#e6716840 3%,transparent 17%,#df7b6055 45%,transparent 52%,#e7776a8c 84%,#ff946d99);
+  box-shadow:0 0 26px #dc6e615a,inset 0 0 40px #a7493042;
+}
+#menu:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 85% 30%,#ef925711,transparent 43%),
+    repeating-linear-gradient(0deg,#0000 0 7px,#0003 7px 8px),
+    linear-gradient(139deg,transparent 0 34%,#7ac8d027 34.1% 34.8%,transparent 35% 62%,#7ac8d01a 62.1% 62.65%,transparent 63%);
+}
+h1{font-family:system-ui,sans-serif;font-weight:900;color:#eef5ea;text-shadow:0 3px 0 #142526,0 8px 18px #0009}
+h1 span{color:#ff987a;text-shadow:0 3px 0 #652f37,0 8px 18px #0009}
+p,.small{color:#c2cdc1}
+.tag,#status{color:#9ae3d0}
+button{border-color:#46616a;background:linear-gradient(155deg,#22373c,#18272b);color:#e5eee9}
+button:active{background:#3a5157}
+button:focus-visible{outline:2px solid var(--df-aqua);outline-offset:2px}
+.primary{color:#fff8ee;background:linear-gradient(145deg,#b84940,#973431);border-color:#f2937a;box-shadow:inset 0 1px #f6aa8473,0 4px 12px #0004}
+.primary:active{background:#bc5247}
+#arena{
+  --df-floor:#273438;--df-tile:#64838535;--df-rivet:#9ec3c933;
+  --df-signal:#91c9bd;--df-lamp:#82e4c642;--df-wall:#56676b;
+  background-color:var(--df-floor);
+  background-image:
+    radial-gradient(ellipse at 49% 6%,var(--df-lamp) 0%,transparent 46%),
+    radial-gradient(ellipse at 56% 78%,#0000 20%,#080f1480 100%),
+    radial-gradient(circle at 4px 4px,var(--df-rivet) 0 1.3px,transparent 1.6px),
+    linear-gradient(90deg,var(--df-tile) 1px,transparent 1px),
+    linear-gradient(0deg,var(--df-tile) 1px,transparent 1px),
+    repeating-linear-gradient(135deg,#ffffff05 0 1px,#00000006 1px 5px,transparent 5px 10px);
+  background-size:auto,auto,40px 40px,40px 40px,40px 40px,auto;
+  border-color:var(--df-wall);
+  box-shadow:inset 0 0 0 1px #a3bcc269,inset 0 0 0 5px #0d182280,inset 0 0 40px #000a;
+}
+#arena[data-sector="1"]{--df-floor:#3b3326;--df-tile:#c697533f;--df-rivet:#f2b97669;--df-signal:#ffd795;--df-lamp:#eea84048;--df-wall:#74624a}
+#arena[data-sector="2"]{--df-floor:#243b38;--df-tile:#9dcca543;--df-rivet:#9cf5d455;--df-signal:#b6f6d9;--df-lamp:#7de89f41;--df-wall:#617a71}
+#arena[data-sector="3"]{--df-floor:#3c2927;--df-tile:#e794683b;--df-rivet:#ecaa7b69;--df-signal:#ffb99e;--df-lamp:#ed744544;--df-wall:#775f53}
+#arena[data-sector="4"]{--df-floor:#253246;--df-tile:#7db4fa35;--df-rivet:#85cdf969;--df-signal:#96d8ff;--df-lamp:#5797ff40;--df-wall:#54647a}
+#arena[data-sector="5"]{--df-floor:#3a3046;--df-tile:#cb8fff35;--df-rivet:#d49df569;--df-signal:#f6b5f5;--df-lamp:#ee82ff42;--df-wall:#75617a}
+#arena[data-sector="6"]{--df-floor:#333936;--df-tile:#b6bcb435;--df-rivet:#c1bd8954;--df-signal:#f1e3a6;--df-lamp:#d4af6937;--df-wall:#696f65}
+#arena[data-sector="7"]{--df-floor:#402934;--df-tile:#ef6f9248;--df-rivet:#fd739d69;--df-signal:#ff9bb1;--df-lamp:#ed4a7545;--df-wall:#815162}
+#arena:after{
+  z-index:1;
+  background:linear-gradient(90deg,#0006,transparent 8%,transparent 92%,#0006),
+    linear-gradient(transparent 88%,#07091260 100%);
+}
+#sectorSign{
+  letter-spacing:.09em;color:var(--df-signal);opacity:.20;
+  font-family:system-ui,sans-serif;z-index:1;
+  text-shadow:0 2px #000;
+}
+.box,.panel{background:#101b21;border-color:#57717a;box-shadow:0 3px 12px #0004,inset 0 1px #8bb8b933}
+.story{border-color:#70b5a8;color:#d4e4da}
+#dialog{background:#060c12dc}
+#hp{color:#ffa9a0}
+#ammo,#msg{color:#ffdc9d}
+#boss{background:#39303a;box-shadow:0 0 0 1px #d77c7d44}
+#bossFill{background:linear-gradient(90deg,#ae4455,#ff9b82)}
+#footer{color:#99aea7}
+.player{
+  border:0;border-radius:50%;background-color:#637f70;box-shadow:0 4px 7px #02080c99;
+}
+.player:before{
+  content:"";position:absolute;inset:-2px;width:auto;height:auto;left:-2px;top:-2px;
+  border:0;border-radius:0;box-shadow:none;background:var(--df-player) center/100% 100% no-repeat;
+}
+.player:after{content:none}
+.enemy,.enemy.hunter,.enemy.tank,.enemy.robot,.enemy.boss{
+  background-color:transparent;
+  border:0;border-radius:0;box-shadow:none;
+  background-image:var(--df-enemy);
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+}
+.enemy:before,.enemy:after{content:none}
+.crate{
+  border-color:#88a0a18c;
+  background:linear-gradient(148deg,#93a1a633,transparent 31%),
+    repeating-linear-gradient(90deg,#253841 0 7px,#42606a 8px 9px,#293e46 10px 15px);
+  box-shadow:3px 5px 0 #070b15a8,inset 0 0 0 2px #192832,inset 0 3px 0 #b7c4c633;
+}
+.crate:after{content:"";position:absolute;top:4px;left:4px;width:9px;height:4px;background:#e7ba65;box-shadow:0 0 6px #ffd68067;pointer-events:none}
+.pickup{border-radius:5px;color:#c9ffe5;background:#176149;border-color:#92e8bd;box-shadow:0 0 10px #76ffd165}
+.bullet{box-shadow:0 0 4px currentColor}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+
+.player{--df-player:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%20%0A%3Cellipse%20cx%3D%2224%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2219%22%20fill%3D%22%23000b12%22%20opacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M14%207h10l12%204%207%2010v10l-7%2010-12%204H14L5%2035V17z%22%20fill%3D%22%23172832%22%20stroke%3D%22%230e171e%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22m13%209%2012%201%2010%205-3%208v6l3%208-10%205-12%201-6-8V17z%22%20fill%3D%22%233c5762%22%20stroke%3D%22%238fa5a8%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M8%2015l5-4%208%202-4%208H7zm0%2022%205%204%208-2-4-8H7z%22%20fill%3D%22%2398dfbb%22%2F%3E%0A%3Cpath%20d%3D%22M9%2024h9v5H9z%22%20fill%3D%22%23253b42%22%2F%3E%3Cpath%20d%3D%22M9%2025h7%22%20stroke%3D%22%23b2d5d0%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M22%2015c8-2%2013%204%2015%2011-2%207-7%2013-15%2011-4-2-7-6-7-11s3-9%207-11z%22%20fill%3D%22%236e8788%22%20stroke%3D%22%23172b34%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M24%2016c4-1%209%202%2011%205l-2%201c-2-2-5-3-9-3z%22%20fill%3D%22%23a8bcb7%22%2F%3E%0A%3Cpath%20d%3D%22M31%2022l6%201%202%203-2%203-6%201-2-4z%22%20fill%3D%22%23183039%22%2F%3E%3Cpath%20d%3D%22M32%2025h6v2h-6z%22%20fill%3D%22%23b7f6df%22%2F%3E%0A%3Cpath%20d%3D%22M37%2019h6l7%204v6l-7%204h-6l3-7z%22%20fill%3D%22%23202b37%22%20stroke%3D%22%2323323a%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22M43%2025h7v2h-7z%22%20fill%3D%22%2398dfbb%22%2F%3E%3Cpath%20d%3D%22M5%2019H2v14h3z%22%20fill%3D%22%23729e8a%22%20stroke%3D%22%2314242d%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E")}
+.player[data-hero="1"]{--df-player:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%20%0A%3Cellipse%20cx%3D%2224%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2219%22%20fill%3D%22%23000b12%22%20opacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M14%207h10l12%204%207%2010v10l-7%2010-12%204H14L5%2035V17z%22%20fill%3D%22%23172832%22%20stroke%3D%22%230e171e%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22m13%209%2012%201%2010%205-3%208v6l3%208-10%205-12%201-6-8V17z%22%20fill%3D%22%233c5762%22%20stroke%3D%22%238fa5a8%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M8%2015l5-4%208%202-4%208H7zm0%2022%205%204%208-2-4-8H7z%22%20fill%3D%22%23bf9de3%22%2F%3E%0A%3Cpath%20d%3D%22M9%2024h9v5H9z%22%20fill%3D%22%23253b42%22%2F%3E%3Cpath%20d%3D%22M9%2025h7%22%20stroke%3D%22%23b2d5d0%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M22%2015c8-2%2013%204%2015%2011-2%207-7%2013-15%2011-4-2-7-6-7-11s3-9%207-11z%22%20fill%3D%22%236e8788%22%20stroke%3D%22%23172b34%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M24%2016c4-1%209%202%2011%205l-2%201c-2-2-5-3-9-3z%22%20fill%3D%22%23a8bcb7%22%2F%3E%0A%3Cpath%20d%3D%22M31%2022l6%201%202%203-2%203-6%201-2-4z%22%20fill%3D%22%23183039%22%2F%3E%3Cpath%20d%3D%22M32%2025h6v2h-6z%22%20fill%3D%22%23b7f6df%22%2F%3E%0A%3Cpath%20d%3D%22M37%2019h6l7%204v6l-7%204h-6l3-7z%22%20fill%3D%22%23202b37%22%20stroke%3D%22%2323323a%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22M43%2025h7v2h-7z%22%20fill%3D%22%23bf9de3%22%2F%3E%3Cpath%20d%3D%22m8%2011-6%205%206%204zm0%2030-6-5%206-4z%22%20fill%3D%22%23c5a7e1%22%20stroke%3D%22%231f263a%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M31%2021%2038%2026%2031%2031%22%20fill%3D%22none%22%20stroke%3D%22%23e5c5fa%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+.player[data-hero="2"]{--df-player:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%20%0A%3Cellipse%20cx%3D%2224%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2219%22%20fill%3D%22%23000b12%22%20opacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M14%207h10l12%204%207%2010v10l-7%2010-12%204H14L5%2035V17z%22%20fill%3D%22%23172832%22%20stroke%3D%22%230e171e%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22m13%209%2012%201%2010%205-3%208v6l3%208-10%205-12%201-6-8V17z%22%20fill%3D%22%233c5762%22%20stroke%3D%22%238fa5a8%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M8%2015l5-4%208%202-4%208H7zm0%2022%205%204%208-2-4-8H7z%22%20fill%3D%22%23e9b776%22%2F%3E%0A%3Cpath%20d%3D%22M9%2024h9v5H9z%22%20fill%3D%22%23253b42%22%2F%3E%3Cpath%20d%3D%22M9%2025h7%22%20stroke%3D%22%23b2d5d0%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M22%2015c8-2%2013%204%2015%2011-2%207-7%2013-15%2011-4-2-7-6-7-11s3-9%207-11z%22%20fill%3D%22%236e8788%22%20stroke%3D%22%23172b34%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M24%2016c4-1%209%202%2011%205l-2%201c-2-2-5-3-9-3z%22%20fill%3D%22%23a8bcb7%22%2F%3E%0A%3Cpath%20d%3D%22M31%2022l6%201%202%203-2%203-6%201-2-4z%22%20fill%3D%22%23183039%22%2F%3E%3Cpath%20d%3D%22M32%2025h6v2h-6z%22%20fill%3D%22%23b7f6df%22%2F%3E%0A%3Cpath%20d%3D%22M37%2019h6l7%204v6l-7%204h-6l3-7z%22%20fill%3D%22%23202b37%22%20stroke%3D%22%2323323a%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22M43%2025h7v2h-7z%22%20fill%3D%22%23e9b776%22%2F%3E%3Cpath%20d%3D%22m13%208%205-5h10l4%207-7%201zm0%2036%205%205h10l4-7-7-1z%22%20fill%3D%22%23b49062%22%20stroke%3D%22%231f2832%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M20%204h8m-8%2044h8%22%20stroke%3D%22%23ffeead%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E")}
+.player[data-hero="3"]{--df-player:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%20%0A%3Cellipse%20cx%3D%2224%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2219%22%20fill%3D%22%23000b12%22%20opacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M14%207h10l12%204%207%2010v10l-7%2010-12%204H14L5%2035V17z%22%20fill%3D%22%23172832%22%20stroke%3D%22%230e171e%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22m13%209%2012%201%2010%205-3%208v6l3%208-10%205-12%201-6-8V17z%22%20fill%3D%22%233c5762%22%20stroke%3D%22%238fa5a8%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M8%2015l5-4%208%202-4%208H7zm0%2022%205%204%208-2-4-8H7z%22%20fill%3D%22%2391d1f0%22%2F%3E%0A%3Cpath%20d%3D%22M9%2024h9v5H9z%22%20fill%3D%22%23253b42%22%2F%3E%3Cpath%20d%3D%22M9%2025h7%22%20stroke%3D%22%23b2d5d0%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M22%2015c8-2%2013%204%2015%2011-2%207-7%2013-15%2011-4-2-7-6-7-11s3-9%207-11z%22%20fill%3D%22%236e8788%22%20stroke%3D%22%23172b34%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M24%2016c4-1%209%202%2011%205l-2%201c-2-2-5-3-9-3z%22%20fill%3D%22%23a8bcb7%22%2F%3E%0A%3Cpath%20d%3D%22M31%2022l6%201%202%203-2%203-6%201-2-4z%22%20fill%3D%22%23183039%22%2F%3E%3Cpath%20d%3D%22M32%2025h6v2h-6z%22%20fill%3D%22%23b7f6df%22%2F%3E%0A%3Cpath%20d%3D%22M37%2019h6l7%204v6l-7%204h-6l3-7z%22%20fill%3D%22%23202b37%22%20stroke%3D%22%2323323a%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22M43%2025h7v2h-7z%22%20fill%3D%22%2391d1f0%22%2F%3E%3Cpath%20d%3D%22M4%2017h7v19H4z%22%20fill%3D%22%23c7e2ec%22%20stroke%3D%22%23273b47%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M7.5%2021v10m-3-5h6%22%20stroke%3D%22%234d879c%22%20stroke-width%3D%221.7%22%2F%3E%3C%2Fsvg%3E")}
+.player[data-hero="4"]{--df-player:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%20%0A%3Cellipse%20cx%3D%2224%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2219%22%20fill%3D%22%23000b12%22%20opacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M14%207h10l12%204%207%2010v10l-7%2010-12%204H14L5%2035V17z%22%20fill%3D%22%23172832%22%20stroke%3D%22%230e171e%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22m13%209%2012%201%2010%205-3%208v6l3%208-10%205-12%201-6-8V17z%22%20fill%3D%22%233c5762%22%20stroke%3D%22%238fa5a8%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M8%2015l5-4%208%202-4%208H7zm0%2022%205%204%208-2-4-8H7z%22%20fill%3D%22%23f8a790%22%2F%3E%0A%3Cpath%20d%3D%22M9%2024h9v5H9z%22%20fill%3D%22%23253b42%22%2F%3E%3Cpath%20d%3D%22M9%2025h7%22%20stroke%3D%22%23b2d5d0%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M22%2015c8-2%2013%204%2015%2011-2%207-7%2013-15%2011-4-2-7-6-7-11s3-9%207-11z%22%20fill%3D%22%236e8788%22%20stroke%3D%22%23172b34%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M24%2016c4-1%209%202%2011%205l-2%201c-2-2-5-3-9-3z%22%20fill%3D%22%23a8bcb7%22%2F%3E%0A%3Cpath%20d%3D%22M31%2022l6%201%202%203-2%203-6%201-2-4z%22%20fill%3D%22%23183039%22%2F%3E%3Cpath%20d%3D%22M32%2025h6v2h-6z%22%20fill%3D%22%23b7f6df%22%2F%3E%0A%3Cpath%20d%3D%22M37%2019h6l7%204v6l-7%204h-6l3-7z%22%20fill%3D%22%23202b37%22%20stroke%3D%22%2323323a%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22M43%2025h7v2h-7z%22%20fill%3D%22%23f8a790%22%2F%3E%3Cpath%20d%3D%22m9%2013-6%2013%206%2013%206-4%201-18z%22%20fill%3D%22%23414b5a%22%20stroke%3D%22%23192536%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M6%2026l4-7%203%207-3%207z%22%20fill%3D%22%23da8b78%22%2F%3E%3C%2Fsvg%3E")}
+.player[data-hero="5"]{--df-player:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%20%0A%3Cellipse%20cx%3D%2224%22%20cy%3D%2228%22%20rx%3D%2221%22%20ry%3D%2219%22%20fill%3D%22%23000b12%22%20opacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M14%207h10l12%204%207%2010v10l-7%2010-12%204H14L5%2035V17z%22%20fill%3D%22%23172832%22%20stroke%3D%22%230e171e%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22m13%209%2012%201%2010%205-3%208v6l3%208-10%205-12%201-6-8V17z%22%20fill%3D%22%233c5762%22%20stroke%3D%22%238fa5a8%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M8%2015l5-4%208%202-4%208H7zm0%2022%205%204%208-2-4-8H7z%22%20fill%3D%22%23ecc2f4%22%2F%3E%0A%3Cpath%20d%3D%22M9%2024h9v5H9z%22%20fill%3D%22%23253b42%22%2F%3E%3Cpath%20d%3D%22M9%2025h7%22%20stroke%3D%22%23b2d5d0%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M22%2015c8-2%2013%204%2015%2011-2%207-7%2013-15%2011-4-2-7-6-7-11s3-9%207-11z%22%20fill%3D%22%236e8788%22%20stroke%3D%22%23172b34%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M24%2016c4-1%209%202%2011%205l-2%201c-2-2-5-3-9-3z%22%20fill%3D%22%23a8bcb7%22%2F%3E%0A%3Cpath%20d%3D%22M31%2022l6%201%202%203-2%203-6%201-2-4z%22%20fill%3D%22%23183039%22%2F%3E%3Cpath%20d%3D%22M32%2025h6v2h-6z%22%20fill%3D%22%23b7f6df%22%2F%3E%0A%3Cpath%20d%3D%22M37%2019h6l7%204v6l-7%204h-6l3-7z%22%20fill%3D%22%23202b37%22%20stroke%3D%22%2323323a%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22M43%2025h7v2h-7z%22%20fill%3D%22%23ecc2f4%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2212%22%20r%3D%225%22%20fill%3D%22%237d5487%22%20stroke%3D%22%23171b2c%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2240%22%20r%3D%225%22%20fill%3D%22%237d5487%22%20stroke%3D%22%23171b2c%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%2012h6m-6%2028h6%22%20stroke%3D%22%23efbef2%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fsvg%3E")}
+.enemy{--df-enemy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2229%22%20rx%3D%2222%22%20ry%3D%2219%22%20fill%3D%22%23000a14%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22m10%208%2012%205%2010%201%2010-6%207%206-5%209%203%203-3%203%205%209-7%206-10-6-10%201-12%205%204-11-5-7%205-7z%22%20fill%3D%22%23665657%22%20stroke%3D%22%23111d2b%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22m19%2015%2011%203%208%203%204%205-4%205-8%203-11%203%204-11z%22%20fill%3D%22%23aa7c70%22%2F%3E%3Cpath%20d%3D%22m21%2018%207%203-3%205%203%205-7%203%206-8z%22%20fill%3D%22%23483e4b%22%2F%3E%3Cpath%20d%3D%22m37%2021%205%203-6%202zm0%2010%205-3-6-2z%22%20fill%3D%22%23ffe195%22%2F%3E%3Cpath%20d%3D%22M10%209l7%207m-7%2027%207-7%22%20stroke%3D%22%23c89483%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+.enemy.hunter{--df-enemy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%3Cellipse%20cx%3D%2223%22%20cy%3D%2228%22%20rx%3D%2222%22%20ry%3D%2219%22%20fill%3D%22%23000a14%22%20opacity%3D%22.54%22%2F%3E%3Cpath%20d%3D%22m4%206%2019%208%2011-7%205%2012%2011%207-11%207-5%2012-11-7-19%208%209-15-6-5%206-5z%22%20fill%3D%22%23605679%22%20stroke%3D%22%231c1d32%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m5%207%2017%2012-9%206%202-5zm0%2038%2017-12-9-6%202%205z%22%20fill%3D%22%239585a9%22%2F%3E%3Cpath%20d%3D%22m22%2019%2011-7%207%209%208%205-8%205-7%209-11-7%206-7z%22%20fill%3D%22%23ab82b3%22%2F%3E%3Cpath%20d%3D%22M27%2026l8-4%208%204-8%204z%22%20fill%3D%22%234d345b%22%2F%3E%3Cpath%20d%3D%22m35%2022%207%203-7%202zm0%208%207-3-7-2z%22%20fill%3D%22%23ffd4f6%22%2F%3E%3C%2Fsvg%3E")}
+.enemy.tank{--df-enemy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2230%22%20rx%3D%2224%22%20ry%3D%2220%22%20fill%3D%22%23000a14%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M5%2017%2011%207h21l12%207%207%2010v4l-7%2010-12%207H11L5%2035z%22%20fill%3D%22%234b3438%22%20stroke%3D%22%23181724%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%2016%2014%207h14l8%206-8%207H11zm0%2020%206%209h14l8-6-8-7H11z%22%20fill%3D%22%23aa6956%22%20stroke%3D%22%23f39869%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m14%2022%207-10%2016%205%2011%209-11%209-16%205-7-10z%22%20fill%3D%22%2392635b%22%20stroke%3D%22%23483138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m32%2020%209%203%206%203-6%203-9%203%203-6z%22%20fill%3D%22%232b222c%22%2F%3E%3Cpath%20d%3D%22M37%2025h7v2h-7z%22%20fill%3D%22%23ffc065%22%2F%3E%3Cpath%20d%3D%22M8%2020h6v12H8z%22%20fill%3D%22%23352932%22%2F%3E%3C%2Fsvg%3E")}
+.enemy.robot{--df-enemy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%3Cellipse%20cx%3D%2223%22%20cy%3D%2229%22%20rx%3D%2223%22%20ry%3D%2219%22%20fill%3D%22%23000a14%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M5%2010h13l8%206%2010-6%208%206-4%208h8v4h-8l4%208-8%206-10-6-8%206H5l5-12V22z%22%20fill%3D%22%23476777%22%20stroke%3D%22%23102432%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%2012h8v10h-5zm0%2028h8V30h-5z%22%20fill%3D%22%2394b4bf%22%2F%3E%3Cpath%20d%3D%22m17%2017%2014-8%2012%2013v8L31%2043l-14-8z%22%20fill%3D%22%23658e9b%22%20stroke%3D%22%23123244%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2021%2011-5%209%208v4l-9%208-11-5z%22%20fill%3D%22%232b5268%22%2F%3E%3Cpath%20d%3D%22M26%2025h14v3H26z%22%20fill%3D%22%239af0f7%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2226.5%22%20r%3D%224%22%20fill%3D%22%23befff8%22%2F%3E%3Cpath%20d%3D%22M14%2019v14%22%20stroke%3D%22%23d7f6ec%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+.enemy.boss{--df-enemy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2229%22%20rx%3D%2225%22%20ry%3D%2221%22%20fill%3D%22%23000714%22%20opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22m3%207%2010%204%204-8%209%208L39%204l4%2011%208%207v8l-8%207-4%2011-13-7-9%208-4-8-10%204%204-13-5-6%205-6z%22%20fill%3D%22%234a243a%22%20stroke%3D%22%23120f1c%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m9%2014%2010-3%206%206%2015-7%209%2014v4l-9%2014-15-7-6%206-10-3%206-12z%22%20fill%3D%22%23975468%22%20stroke%3D%22%23d77883%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22m17%2017%2013%201%208%203%209%205-9%205-8%203-13%201%205-9z%22%20fill%3D%22%23412335%22%2F%3E%3Cpath%20d%3D%22m29%2022%2012%202%205%202-5%202-12%202%202-4z%22%20fill%3D%22%23ffcb90%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2226%22%20r%3D%226%22%20fill%3D%22%23b64b63%22%20stroke%3D%22%23f78e82%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2226%22%20r%3D%222%22%20fill%3D%22%23ffeadc%22%2F%3E%3Cpath%20d%3D%22m3%209%208%207m-8%2027%208-7m27-31-5%209m5%2033-5-9%22%20stroke%3D%22%23ed9785%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E")}
